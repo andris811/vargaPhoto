@@ -1,0 +1,6 @@
+test/
+scripts/
+node_modules/
+*.DS_Store
+README.md
+package-lock.json
