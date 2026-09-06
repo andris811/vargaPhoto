@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run update",
+  "buildCommand": "node scripts/generate-data.js",
   "outputDirectory": ".",
   "framework": null
 }
