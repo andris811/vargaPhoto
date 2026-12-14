@@ -159,6 +159,47 @@ nav a.nav-link:hover::after {
   width: 100%;
 }
 
+/* Underline hover animation for text/pill buttons */
+.hero .btn,
+button[type="submit"],
+.language-option {
+  position: relative;
+}
+
+.hero .btn::after,
+button[type="submit"]::after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  left: 14px;
+  width: 0;
+  height: 1px;
+  background-color: currentColor;
+  transition: width var(--transition-fast);
+  pointer-events: none;
+}
+
+.hero .btn:hover::after,
+button[type="submit"]:hover::after {
+  width: calc(100% - 28px);
+}
+
+.language-option::after {
+  content: '';
+  position: absolute;
+  bottom: 1px;
+  left: 6px;
+  width: 0;
+  height: 1px;
+  background-color: currentColor;
+  transition: width var(--transition-fast);
+  pointer-events: none;
+}
+
+.language-option:hover::after {
+  width: calc(100% - 12px);
+}
+
 .nav-controls {
   display: flex;
   align-items: center;
