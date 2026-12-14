@@ -89,7 +89,7 @@ if (HERO_ROTATION) {
     const match = src.match(/^assets\/images\/([^/]+)\/([^/]+)\.(jpe?g|png)$/i);
     if (!match) return src;
     const [, category, file] = match;
-    return `assets/images/${category}/web/${file.toLowerCase()}.webp`;
+    return `assets/images/${category}/hero/${file.toLowerCase()}.webp`;
   }
 
   const optimizedHeroImages = heroImages.map(toOptimizedHero);

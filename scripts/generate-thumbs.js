@@ -12,6 +12,7 @@ const VARIANTS = [
   { dir: 'thumbs', size: '800x800>', quality: 75, suffix: '' },
   { dir: 'thumbs', size: '400x400>', quality: 72, suffix: '-400' },
 ];
+const HERO_VARIANT = { dir: 'hero', size: '2560x2560>', quality: 88, watermarkOpacity: 0.18 };
 
 const LOGO_VARIANTS = [
   { src: 'av_photo_logo_light.png', out: 'av_photo_logo_light.webp' },
@@ -75,7 +76,7 @@ function resizedSize(input, size) {
   return { width, height };
 }
 
-function renderVariant(input, output, variant, watermark) {
+function renderVariant(input, output, variant, watermark, watermarkOpacity = 1) {
   const base = [input, '-auto-orient', '-strip', '-resize', variant.size];
 
   if (!watermark) {
@@ -92,6 +93,7 @@ function renderVariant(input, output, variant, watermark) {
     '(',
     watermark,
     '-strip',
+    ...(watermarkOpacity < 1 ? ['-channel', 'A', '-evaluate', 'multiply', String(watermarkOpacity), '+channel'] : []),
     '-trim',
     '+repage',
     '-resize',
@@ -147,16 +149,7 @@ const heroSource = ['hero.jpeg', 'hero.jpg', 'hero.png']
 
 if (heroSource) {
   try {
-    execFileSync('magick', [
-      heroSource,
-      '-auto-orient',
-      '-strip',
-      '-resize',
-      '1920x1920>',
-      '-quality',
-      '78',
-      path.join(IMAGES_ROOT, 'hero.webp'),
-    ]);
+    renderVariant(heroSource, path.join(IMAGES_ROOT, 'hero.webp'), HERO_VARIANT, pickWatermark(heroSource), HERO_VARIANT.watermarkOpacity);
     processed += 1;
   } catch (error) {
     console.error('❌ Failed hero.webp:', error.message);
@@ -175,6 +168,8 @@ CATEGORIES.forEach((category) => {
     const target = path.join(categoryPath, dir);
     if (!fs.existsSync(target)) fs.mkdirSync(target, { recursive: true });
   });
+  const heroTarget = path.join(categoryPath, HERO_VARIANT.dir);
+  if (!fs.existsSync(heroTarget)) fs.mkdirSync(heroTarget, { recursive: true });
 
   fs.readdirSync(categoryPath)
     .filter((file) => IMAGE_RE.test(file))
@@ -182,6 +177,13 @@ CATEGORIES.forEach((category) => {
       const input = path.join(categoryPath, file);
       const base = file.replace(/\.[^/.]+$/, '').toLowerCase();
       const watermark = pickWatermark(input);
+
+      try {
+        renderVariant(input, path.join(heroTarget, `${base}.webp`), HERO_VARIANT, watermark, HERO_VARIANT.watermarkOpacity);
+        processed += 1;
+      } catch (error) {
+        console.error(`❌ Failed hero/${base}:`, error.message);
+      }
 
       VARIANTS.forEach((variant) => {
         const { dir, suffix } = variant;

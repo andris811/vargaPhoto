@@ -1,4 +1,4 @@
-// Auto-generated at 2026-12-14T05:19:33.588Z
+// Auto-generated at 2026-12-14T12:32:15.321Z
 const galleryData = [
   {
     src: "assets/images/nature/web/nature_1.webp",
