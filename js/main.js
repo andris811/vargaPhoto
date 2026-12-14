@@ -186,3 +186,13 @@ function setupContactForm() {
 }
 
 document.addEventListener("DOMContentLoaded", setupContactForm);
+// Discourage casual image saving through the browser context menu.
+document.addEventListener("contextmenu", (event) => {
+  if (
+    event.target instanceof HTMLImageElement ||
+    event.target.closest?.(".gallery-item")
+  ) {
+    event.preventDefault();
+  }
+});
+
