@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Branding Sample — Logo &amp; Watermark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9f7;
+      --text: #2c2c2c;
+      --muted: #6b6b6b;
+      --gold: #b08d57;
+      --dark: #111;
+      --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --wm-w: 22%;
+      --wm-op: 0.6;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 3.5rem 1.5rem 6rem;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    .head { margin-bottom: 3rem; }
+    .head h1 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: clamp(1.7rem, 4vw, 2.5rem); }
+    .head p { color: var(--muted); font-size: 0.9rem; margin-top: 0.4rem; max-width: 60ch; }
+    .group { margin-bottom: 3.5rem; }
+    .group > h2 {
+      font-family: 'Playfair Display', serif; font-weight: 600; font-size: 1.1rem;
+      letter-spacing: 0.02em; margin-bottom: 0.3rem;
+      display: flex; align-items: baseline; gap: 0.6rem;
+    }
+    .group > h2 span { font-family: 'Inter', sans-serif; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+    .group > p { color: var(--muted); font-size: 0.84rem; margin-bottom: 1rem; max-width: 72ch; }
+
+    /* Browser tab mock */
+    .tabbar { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .tab {
+      display: flex; align-items: center; gap: 0.55rem;
+      background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 10px 10px 0 0;
+      padding: 0.55rem 1.4rem 0.55rem 0.75rem; font-size: 0.8rem; color: #3a3a3a;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .tab.dark { background: #202124; color: #e8e8e8; border-color: rgba(255,255,255,0.08); }
+    .tab img { width: 18px; height: 18px; border-radius: 4px; }
+    .tab .sq { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; background: #111; overflow: hidden; }
+    .tab.dark .sq { background: #f2f0ec; }
+    .tab .sq img { width: 14px; height: 14px; }
+
+    /* Navbar previews */
+    .navs { display: grid; gap: 1.2rem; }
+    .navbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.6rem; border-radius: 6px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .navbar.light { background: rgba(250,249,247,0.98); }
+    .navbar.darkmode { background: var(--dark); border-color: rgba(255,255,255,0.08); }
+    .navbar.overphoto {
+      border: none; color: #fff;
+      background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.55)), url('assets/images/hero.webp') center/cover;
+      min-height: 130px;
+    }
+    .brand { display: flex; align-items: center; gap: 0.9rem; }
+    .brand img { height: 46px; width: auto; display: block; }
+    .navbar.overphoto .brand img { filter: drop-shadow(0 1px 6px rgba(0,0,0,0.35)); }
+    .brand.square img { height: 40px; }
+    .navlinks { display: flex; gap: 1.8rem; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; }
+    .navbar.light .navlinks { color: #6b6b6b; }
+    .navbar.darkmode .navlinks, .navbar.overphoto .navlinks { color: rgba(255,255,255,0.85); }
+    .tag {
+      display: inline-block; margin-bottom: 0.5rem; font-size: 0.62rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .navrow { display: grid; gap: 0.4rem; }
+
+    /* Hero title preview */
+    .heroes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 720px) { .heroes { grid-template-columns: 1fr; } }
+    .hero-preview {
+      border-radius: 6px; min-height: 250px; display: grid; place-items: center; padding: 2rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-preview.dark {
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('assets/images/hero.webp') center/cover;
+    }
+    .hero-preview.light { background: #f2f0ec; border: 1px solid rgba(0,0,0,0.06); }
+    .hero-preview img { height: 74px; width: auto; max-width: 80%; }
+    .hero-preview.light img { filter: none; }
+    .hero-preview.dark img { filter: drop-shadow(0 2px 14px rgba(0,0,0,0.45)); }
+    .hero-preview .cap { position: absolute; left: 1rem; bottom: 0.8rem; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; }
+    .hero-preview.dark .cap { color: rgba(255,255,255,0.7); }
+    .hero-preview.light .cap { color: var(--muted); }
+
+    /* Watermark gallery */
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 1.4rem; align-items: center;
+      background: #fff; border: 1px solid rgba(0,0,0,0.07); border-radius: 6px;
+      padding: 0.8rem 1rem; margin-bottom: 1rem; font-size: 0.78rem; color: var(--muted);
+    }
+    .controls label { display: flex; align-items: center; gap: 0.6rem; }
+    .controls input[type=range] { accent-color: var(--gold); }
+    .wm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+    @media (max-width: 720px) { .wm-grid { grid-template-columns: 1fr; } }
+    .wm-item { position: relative; border-radius: 4px; overflow: hidden; aspect-ratio: 3/2; background: #ddd; }
+    .wm-item img.photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .wm-item .mark {
+      position: absolute; right: 3%; bottom: 3%; width: var(--wm-w);
+      opacity: var(--wm-op); pointer-events: none; display: block;
+      filter: drop-shadow(0 1px 3px rgba(0,0,0,0.25));
+    }
+    .wm-item .badge {
+      position: absolute; left: 0.5rem; top: 0.5rem; font-size: 0.6rem; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 0.18rem 0.5rem; border-radius: 3px;
+      background: rgba(0,0,0,0.5); color: #fff;
+    }
+    .wm-item .lum { position: absolute; right: 0.5rem; top: 0.5rem; font-size: 0.6rem; letter-spacing: 0.08em; padding: 0.18rem 0.5rem; border-radius: 3px; background: rgba(0,0,0,0.5); color: #fff; }
+
+    /* Swap comparison */
+    .swap { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 720px) { .swap { grid-template-columns: 1fr; } }
+    .swap-card { border: 1px solid rgba(0,0,0,0.07); border-radius: 6px; overflow: hidden; }
+    .swap-card .visual { position: relative; }
+    .swap-card .visual img.photo { width: 100%; display: block; aspect-ratio: 3/2; object-fit: cover; }
+    .swap-card .visual .wide-mark { position: absolute; right: 4%; bottom: 4%; width: 42%; opacity: 0.7; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.3)); }
+    .swap-card .nav-demo { display: flex; align-items: center; padding: 1rem 1.2rem; background: #f2f0ec; border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .swap-card .nav-demo img { height: 44px; width: auto; }
+    .swap-card .body { padding: 0.9rem 1.1rem; font-size: 0.8rem; color: var(--muted); }
+    .swap-card .body strong { color: var(--text); font-weight: 500; }
+
+    /* Recommendation */
+    .verdict { background: #fff; border: 1px solid rgba(0,0,0,0.07); border-left: 3px solid var(--gold); border-radius: 6px; padding: 1.2rem 1.4rem; }
+    .verdict h3 { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem; }
+    .verdict p { font-size: 0.86rem; color: var(--muted); margin-bottom: 0.5rem; }
+    .verdict ul { margin: 0.4rem 0 0 1.1rem; font-size: 0.86rem; color: var(--muted); }
+    .verdict li { margin-bottom: 0.25rem; }
+    code { font-family: ui-monospace, Menlo, monospace; font-size: 0.78em; background: rgba(0,0,0,0.05); padding: 0.1em 0.35em; border-radius: 3px; }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <h1>Branding sample — logo &amp; watermark</h1>
+      <p>Standalone preview. Nothing here is wired into the live site yet. Light-ink files are used on dark backgrounds, dark-ink files on light backgrounds.</p>
+    </header>
+
+    <section class="group">
+      <h2><span>00</span> File roles</h2>
+      <p>
+        <code>av_photo_logo_light.png</code> / <code>dark.png</code> are a wide lockup (~2.5:1) — best for the navbar / page title.
+        <code>av_photo_watermark_light.png</code> / <code>dark.png</code> are near-square (~1:1) — best as the mark on photos and as a favicon.
+      </p>
+    </section>
+
+    <section class="group">
+      <h2><span>01</span> Navbar / page title</h2>
+      <p>The wide logo lockup replaces the current small mark + text. Dark-ink logo on light nav, light-ink logo over the hero photo and in dark mode.</p>
+      <div class="navs">
+        <div class="navrow">
+          <span class="tag">Light background → dark logo</span>
+          <div class="navbar light">
+            <div class="brand"><img src="assets/av_photo_logo_dark.png" alt="Varga Andras Photography" /></div>
+            <div class="navlinks"><span>Home</span><span>Gallery</span><span>Contact</span></div>
+          </div>
+        </div>
+        <div class="navrow">
+          <span class="tag">Over hero photo → light logo</span>
+          <div class="navbar overphoto">
+            <div class="brand"><img src="assets/av_photo_logo_light.png" alt="Varga Andras Photography" /></div>
+            <div class="navlinks"><span>Home</span><span>Gallery</span><span>Contact</span></div>
+          </div>
+        </div>
+        <div class="navrow">
+          <span class="tag">Dark mode → light logo</span>
+          <div class="navbar darkmode">
+            <div class="brand"><img src="assets/av_photo_logo_light.png" alt="Varga Andras Photography" /></div>
+            <div class="navlinks"><span>Home</span><span>Gallery</span><span>Contact</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2><span>02</span> Page title (hero)</h2>
+      <p>If “page title” means the large hero heading, the same lockup can replace the <code>&lt;h1&gt;</code> text. Light logo over the photo, dark logo on a light page.</p>
+      <div class="heroes">
+        <div class="hero-preview dark">
+          <img src="assets/av_photo_logo_light.png" alt="Varga Andras Photography" />
+          <span class="cap">Light logo on photo</span>
+        </div>
+        <div class="hero-preview light">
+          <img src="assets/av_photo_logo_dark.png" alt="Varga Andras Photography" />
+          <span class="cap">Dark logo on light</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2><span>03</span> Photo watermark</h2>
+      <p>Square watermark, bottom-right. Light-ink mark on darker photos, dark-ink mark on brighter photos. Adjust size and opacity to judge legibility.</p>
+      <div class="controls">
+        <label>Size <input type="range" id="wmSize" min="10" max="40" value="22" /></label>
+        <label>Opacity <input type="range" id="wmOpacity" min="20" max="100" value="60" /></label>
+        <span id="wmReadout">22% · 60%</span>
+      </div>
+      <div class="wm-grid" id="wmGrid" style="--wm-w:22%;--wm-op:0.6;">
+        <div class="wm-item">
+          <img class="photo" src="assets/images/street/web/street_104.webp" alt="" />
+          <img class="mark" src="assets/av_photo_watermark_light.png" alt="" />
+          <span class="badge">dark photo</span><span class="lum">light mark</span>
+        </div>
+        <div class="wm-item">
+          <img class="photo" src="assets/images/nature/web/nature_20.webp" alt="" />
+          <img class="mark" src="assets/av_photo_watermark_light.png" alt="" />
+          <span class="badge">dark photo</span><span class="lum">light mark</span>
+        </div>
+        <div class="wm-item">
+          <img class="photo" src="assets/images/film/web/film-3.webp" alt="" />
+          <img class="mark" src="assets/av_photo_watermark_dark.png" alt="" />
+          <span class="badge">bright photo</span><span class="lum">dark mark</span>
+        </div>
+        <div class="wm-item">
+          <img class="photo" src="assets/images/film/web/film-13.webp" alt="" />
+          <img class="mark" src="assets/av_photo_watermark_dark.png" alt="" />
+          <span class="badge">bright photo</span><span class="lum">dark mark</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2><span>04</span> Browser tab / favicon</h2>
+      <p>The wide logo is wrong for a tab icon; the square watermark reads better. Currently the site uses a 64×64 <code>favicon.png</code> — the square mark could replace it.</p>
+      <div class="tabbar">
+        <div class="tab">
+          <span class="sq"><img src="assets/av_photo_watermark_light.png" alt="" /></span>
+          Varga Andras Photography
+        </div>
+        <div class="tab dark">
+          <span class="sq"><img src="assets/av_photo_watermark_dark.png" alt="" /></span>
+          Varga Andras Photography
+        </div>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2><span>05</span> Swap test — is the current role split right?</h2>
+      <p>Left: wide logo used as a photo watermark. Right: square watermark used as the navbar logo. Compare against the sections above.</p>
+      <div class="swap">
+        <div class="swap-card">
+          <div class="visual">
+            <img class="photo" src="assets/images/street/web/street_104.webp" alt="" />
+            <img class="wide-mark" src="assets/av_photo_logo_light.png" alt="" />
+          </div>
+          <div class="body"><strong>Logo as watermark</strong> — a ~2.5:1 wordmark in the corner. Takes a lot of width, competes with the image, and gets small/illegible when shrunk.</div>
+        </div>
+        <div class="swap-card">
+          <div class="nav-demo"><img src="assets/av_photo_watermark_dark.png" alt="" /></div>
+          <div class="body"><strong>Watermark as navbar logo</strong> — the square mark alone loses the name, so it needs a separate text title beside it (which is what the site does today).</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="verdict">
+        <h3>My take</h3>
+        <p>The current split is the right one — keep it:</p>
+        <ul>
+          <li><strong>Wide logo → navbar / page title.</strong> It carries the name and fits a horizontal bar.</li>
+          <li><strong>Square watermark → photos + favicon.</strong> It stays legible at small sizes and in corners.</li>
+          <li>Swapping them makes the header need extra text again and puts an awkward wide wordmark on every photo.</li>
+          <li>Nice refinement: use the square mark as a compact logo when the navbar is scrolled, and as the favicon / OG mark.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const grid = document.getElementById('wmGrid');
+    const size = document.getElementById('wmSize');
+    const opac = document.getElementById('wmOpacity');
+    const readout = document.getElementById('wmReadout');
+    function update() {
+      grid.style.setProperty('--wm-w', size.value + '%');
+      grid.style.setProperty('--wm-op', (opac.value / 100).toFixed(2));
+      readout.textContent = size.value + '% · ' + opac.value + '%';
+    }
+    size.addEventListener('input', update);
+    opac.addEventListener('input', update);
+  </script>
+</body>
+</html>

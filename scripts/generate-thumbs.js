@@ -3,7 +3,8 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 const CATEGORIES = ['nature', 'landscape', 'street', 'portrait', 'film', 'architecture', 'other'];
-const IMAGES_ROOT = path.join(__dirname, '..', 'assets', 'images');
+const ASSETS_ROOT = path.join(__dirname, '..', 'assets');
+const IMAGES_ROOT = path.join(ASSETS_ROOT, 'images');
 const IMAGE_RE = /\.(jpg|jpeg|png|webp)$/i;
 
 const VARIANTS = [
@@ -11,6 +12,20 @@ const VARIANTS = [
   { dir: 'thumbs', size: '800x800>', quality: 75, suffix: '' },
   { dir: 'thumbs', size: '400x400>', quality: 72, suffix: '-400' },
 ];
+
+const LOGO_VARIANTS = [
+  { src: 'av_photo_logo_light.png', out: 'av_photo_logo_light.webp' },
+  { src: 'av_photo_logo_dark.png', out: 'av_photo_logo_dark.webp' },
+];
+const LOGO_HEIGHT = 300;
+
+const WATERMARK = {
+  light: path.join(ASSETS_ROOT, 'av_photo_watermark_light.png'),
+  dark: path.join(ASSETS_ROOT, 'av_photo_watermark_dark.png'),
+  widthRatio: 0.2,
+  marginRatio: 0.03,
+  luminanceThreshold: 0.5,
+};
 
 function hasMagick() {
   try {
@@ -21,6 +36,80 @@ function hasMagick() {
   }
 }
 
+function magick(args) {
+  return execFileSync('magick', args, { encoding: 'utf8' });
+}
+
+function hasWatermarks() {
+  return fs.existsSync(WATERMARK.light) && fs.existsSync(WATERMARK.dark);
+}
+
+// Pick the watermark ink that contrasts with the bottom-right corner,
+// which is where the mark is placed.
+function pickWatermark(input) {
+  if (!hasWatermarks()) return null;
+
+  const luminance = parseFloat(
+    magick([
+      input,
+      '-auto-orient',
+      '-colorspace',
+      'Gray',
+      '-gravity',
+      'southeast',
+      '-crop',
+      '40%x40%+0+0',
+      '+repage',
+      '-format',
+      '%[fx:mean]',
+      'info:',
+    ])
+  );
+
+  return luminance >= WATERMARK.luminanceThreshold ? WATERMARK.dark : WATERMARK.light;
+}
+
+function resizedSize(input, size) {
+  const output = magick([input, '-auto-orient', '-resize', size, '-format', '%w %h', 'info:']);
+  const [width, height] = output.trim().split(/\s+/).map(Number);
+  return { width, height };
+}
+
+function renderVariant(input, output, variant, watermark) {
+  const base = [input, '-auto-orient', '-strip', '-resize', variant.size];
+
+  if (!watermark) {
+    magick([...base, '-quality', String(variant.quality), output]);
+    return;
+  }
+
+  const { width } = resizedSize(input, variant.size);
+  const markWidth = Math.max(1, Math.round(width * WATERMARK.widthRatio));
+  const margin = Math.max(1, Math.round(width * WATERMARK.marginRatio));
+
+  magick([
+    ...base,
+    '(',
+    watermark,
+    '-strip',
+    '-trim',
+    '+repage',
+    '-resize',
+    `${markWidth}x`,
+    ')',
+    '-gravity',
+    'southeast',
+    '-geometry',
+    `+${margin}+${margin}`,
+    '-compose',
+    'over',
+    '-composite',
+    '-quality',
+    String(variant.quality),
+    output,
+  ]);
+}
+
 if (!hasMagick()) {
   console.error('❌ ImageMagick (`magick`) is required. Install it first.');
   process.exit(1);
@@ -29,6 +118,27 @@ if (!hasMagick()) {
 console.log('⏳ Generating optimized images...');
 
 let processed = 0;
+
+// Brand logos (used in the navbar and hero title)
+LOGO_VARIANTS.forEach(({ src, out }) => {
+  const input = path.join(ASSETS_ROOT, src);
+  if (!fs.existsSync(input)) return;
+
+  try {
+    magick([
+      input,
+      '-strip',
+      '-resize',
+      `x${LOGO_HEIGHT}`,
+      '-quality',
+      '82',
+      path.join(ASSETS_ROOT, out),
+    ]);
+    processed += 1;
+  } catch (error) {
+    console.error(`❌ Failed ${out}:`, error.message);
+  }
+});
 
 // Optimized hero image (referenced by CSS + hero rotation)
 const heroSource = ['hero.jpeg', 'hero.jpg', 'hero.png']
@@ -53,6 +163,10 @@ if (heroSource) {
   }
 }
 
+if (!hasWatermarks()) {
+  console.warn('⚠️  Watermark assets missing — photos will be generated without a watermark.');
+}
+
 CATEGORIES.forEach((category) => {
   const categoryPath = path.join(IMAGES_ROOT, category);
   if (!fs.existsSync(categoryPath)) return;
@@ -67,20 +181,13 @@ CATEGORIES.forEach((category) => {
     .forEach((file) => {
       const input = path.join(categoryPath, file);
       const base = file.replace(/\.[^/.]+$/, '').toLowerCase();
+      const watermark = pickWatermark(input);
 
-      VARIANTS.forEach(({ dir, size, quality, suffix }) => {
+      VARIANTS.forEach((variant) => {
+        const { dir, suffix } = variant;
         const output = path.join(categoryPath, dir, `${base}${suffix}.webp`);
         try {
-          execFileSync('magick', [
-            input,
-            '-auto-orient',
-            '-strip',
-            '-resize',
-            size,
-            '-quality',
-            String(quality),
-            output,
-          ]);
+          renderVariant(input, output, variant, watermark);
           processed += 1;
         } catch (error) {
           console.error(`❌ Failed ${dir}/${base}${suffix}:`, error.message);
