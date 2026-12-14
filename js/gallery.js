@@ -20,7 +20,12 @@ function initGallery() {
 
     galleryItem.innerHTML = `
       <a href="${item.src}" data-lightbox="gallery-${item.category}" data-title="${item.title}" data-category="${item.category}">
-        <img src="${item.thumb}" alt="${item.title}" loading="lazy">
+        <img src="${item.thumb}"
+             srcset="${item.thumbSrcset}"
+             sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+             alt="${item.title}"
+             loading="lazy"
+             decoding="async">
         <div class="overlay"><span>${item.title}</span></div>
       </a>
     `;

@@ -1,5 +1,5 @@
 // ========== HERO IMAGE ROTATION ==========
-// Set to false to use only the default hero.jpeg from CSS
+// Set to false to use only the default hero.webp from CSS
 const HERO_ROTATION = true;
 
 if (HERO_ROTATION) {
@@ -84,10 +84,28 @@ if (HERO_ROTATION) {
     "assets/images/street/street_81.jpg",
   ];
 
+  function toOptimizedHero(src) {
+    if (/\/hero\.(jpe?g|png)$/i.test(src)) return "assets/images/hero.webp";
+    const match = src.match(/^assets\/images\/([^/]+)\/([^/]+)\.(jpe?g|png)$/i);
+    if (!match) return src;
+    const [, category, file] = match;
+    return `assets/images/${category}/web/${file.toLowerCase()}.webp`;
+  }
+
+  const optimizedHeroImages = heroImages.map(toOptimizedHero);
+
   document.addEventListener("DOMContentLoaded", () => {
     const hero = document.querySelector(".hero");
     if (hero) {
-      const randomImage = heroImages[Math.floor(Math.random() * heroImages.length)];
+      const randomImage = optimizedHeroImages[Math.floor(Math.random() * optimizedHeroImages.length)];
+
+      const preload = document.createElement("link");
+      preload.rel = "preload";
+      preload.as = "image";
+      preload.href = randomImage;
+      preload.setAttribute("fetchpriority", "high");
+      document.head.appendChild(preload);
+
       hero.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.35)), url("${randomImage}")`;
     }
   });

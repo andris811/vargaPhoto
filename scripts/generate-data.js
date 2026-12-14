@@ -11,21 +11,22 @@ let outputContent = `// Auto-generated at ${new Date().toISOString()}
 const galleryData = [
 `;
 
-CATEGORIES.forEach(category => {
-  const categoryPath = path.join(IMAGES_ROOT, category);
+CATEGORIES.forEach((category) => {
+  const webPath = path.join(IMAGES_ROOT, category, 'web');
 
-  if (fs.existsSync(categoryPath)) {
-    fs.readdirSync(categoryPath)
-      .filter(file => /\.(jpg|jpeg|png|webp)$/i.test(file))
-      .forEach(file => {
-        const title = file
-          .replace(/\.[^/.]+$/, '')
+  if (fs.existsSync(webPath)) {
+    fs.readdirSync(webPath)
+      .filter((file) => /\.webp$/i.test(file))
+      .forEach((file) => {
+        const base = file.replace(/\.[^/.]+$/, '');
+        const title = base
           .replace(/[-_]/g, ' ')
-          .replace(/\b\w/g, c => c.toUpperCase());
+          .replace(/\b\w/g, (c) => c.toUpperCase());
 
         outputContent += `  {
-    src: "assets/images/${category}/${file}",
-    thumb: "assets/images/${category}/thumbs/${file.toLowerCase()}",
+    src: "assets/images/${category}/web/${base}.webp",
+    thumb: "assets/images/${category}/thumbs/${base}.webp",
+    thumbSrcset: "assets/images/${category}/thumbs/${base}-400.webp 400w, assets/images/${category}/thumbs/${base}.webp 800w",
     category: "${category}",
     title: "${title}"
   },\n`;

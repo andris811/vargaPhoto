@@ -2,3 +2,15 @@ test/
 node_modules/
 *.DS_Store
 README.md
+
+# Original source images are not served; optimized WebP in web/ and thumbs/ are used instead.
+# generate-data.js reads from assets/images/*/web/, so the build still works without these.
+assets/images/*/*.jpg
+assets/images/*/*.jpeg
+assets/images/*/*.png
+assets/images/*/*.JPG
+assets/images/*/*.JPEG
+assets/images/*/*.PNG
+assets/images/hero.jpeg
+assets/images/hero.jpg
+assets/images/hero.png

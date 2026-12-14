@@ -1,7 +1,8 @@
-// Translation data
+// Translation data (offline fallback; keep in sync with public/lang/*.json)
 const translations = {
   en: {
     siteTitle: "Varga Photography",
+    navTitle: "Andras Varga Photography",
     navHome: "Home",
     navGallery: "Gallery",
     navContact: "Contact",
@@ -11,15 +12,32 @@ const translations = {
     introTitle: "Welcome to My World",
     introText: "Hello! I'm a passionate traveler and nature lover, capturing unique moments and breathtaking landscapes from around the world. This website is my personal showcase, where each photo tells a story. Dive in and explore!",
     galleryTitle: "Gallery",
-    contactTitle: "Contact Me",
+    contactTitle: "Send me a message:",
     namePlaceholder: "Your Name",
     emailPlaceholder: "Your Email",
     messagePlaceholder: "Your Message",
     sendButton: "Send",
-    copyright: "© {year} <a href='https://yourportfolio.com' target='_blank'>Varga Andras</a> | <a href='https://www.linkedin.com/in/yourlinkedinprofile' target='_blank'><i class='bi bi-linkedin'></i></a><br>Designed & Developed with ❤️ by Varga Andras"
+    copyright: "© {year} <a href='https://andrasvarga.dev/' target='_blank' data-tooltip='andrasvarga.dev'>AV Dev</a> | <a href='https://www.linkedin.com/in/andrasv89/' target='_blank' data-tooltip='LinkedIn'><i class='bi bi-linkedin'></i></a> | <a href='https://github.com/andris811' target='_blank' data-tooltip='GitHub'><i class='bi bi-github'></i></a><br>Designed & Developed with ❤️ by Andras Varga",
+    aboutTitle: "📸 About Me",
+    aboutText: "Hello! I'm based in Shanghai and passionate about capturing travel and nature scenes. I shoot with a Fujifilm X-T30 and a variety of prime and zoom lenses, as well as a Ricoh GR3x. Whether it’s city vibes or remote landscapes, I’m always chasing light and storytelling moments through the lens.",
+    "find-me": "Find me here:",
+    redNoteTooltip: "redNote",
+    filters: {
+      nature: "Nature",
+      portrait: "Portrait",
+      landscape: "Landscape",
+      street: "Street",
+      film: "Film",
+      other: "Other"
+    },
+    theme: {
+      dark: "Dark Mode",
+      light: "Light Mode"
+    }
   },
   hu: {
     siteTitle: "Varga Fotó",
+    navTitle: "Varga András Photography",
     navHome: "Kezdőlap",
     navGallery: "Galéria",
     navContact: "Kapcsolat",
@@ -29,30 +47,63 @@ const translations = {
     introTitle: "Üdvözöllek a világomban",
     introText: "Sziasztok! Szenvedélyes utazó és természetkedvelő vagyok, aki egyedi pillanatokat és lenyűgöző tájakat örökít meg a világ minden tájáról. Ez a weboldal a személyes kiállításom, ahol minden fotó egy történetet mesél el. Fedezd fel!",
     galleryTitle: "Galéria",
-    contactTitle: "Kapcsolat",
+    contactTitle: "Küldj egy üzenetet:",
     namePlaceholder: "Neved",
     emailPlaceholder: "Email címed",
     messagePlaceholder: "Üzeneted",
     sendButton: "Küldés",
-    copyright: "© {year} <a href='https://yourportfolio.com' target='_blank'>Varga Andras</a> | <a href='https://www.linkedin.com/in/yourlinkedinprofile' target='_blank'><i class='bi bi-linkedin'></i></a><br>Designed & Developed with ❤️ by Varga Andras"
+    copyright: "© {year} <a href='https://andrasvarga.dev/' target='_blank' data-tooltip='andrasvarga.dev'>AV Dev</a> | <a href='https://www.linkedin.com/in/andrasv89/' target='_blank' data-tooltip='LinkedIn'><i class='bi bi-linkedin'></i></a> | <a href='https://github.com/andris811' target='_blank' data-tooltip='GitHub'><i class='bi bi-github'></i></a><br>Tervezte & Fejlesztette Varga András",
+    aboutTitle: "📸 Rólam",
+    aboutText: "Sziasztok! Sanghajban élek, és szenvedélyesen szeretek utazási és természetfotókat készíteni. Fujifilm X-T30 fényképezőgépet, különféle fix és zoom objektíveket, valamint egy Ricoh GR3x-et használok. Legyen szó városi hangulatról vagy távoli tájakról, mindig a fény és a történetmesélés pillanatait keresem a lencsémen keresztül.",
+    "find-me": "Megtalálhatsz az alábbi platformokon:",
+    redNoteTooltip: "redNote",
+    filters: {
+      nature: "Természet",
+      portrait: "Portré",
+      landscape: "Tájkép",
+      street: "Street",
+      film: "Film",
+      other: "Egyéb"
+    },
+    theme: {
+      dark: "Sötét mód",
+      light: "Világos mód"
+    }
   },
   zh: {
-    siteTitle: "瓦尔加摄影",
+    siteTitle: "Varga 摄影",
+    navTitle: "Varga Andras 摄影",
     navHome: "首页",
     navGallery: "画廊",
     navContact: "联系",
-    heroTitle: "瓦尔加摄影",
+    heroTitle: "Varga 摄影",
     heroDescription: "通过我的镜头探索旅行和自然的美丽。",
     viewGallery: "查看画廊",
     introTitle: "欢迎来到我的世界",
     introText: "你好！我是一个充满激情的旅行者和自然爱好者，捕捉来自世界各地的独特时刻和令人叹为观止的风景。这个网站是我的个人展示，每张照片都讲述一个故事。<br class=\"desktop-break\">快来探索吧！",
     galleryTitle: "画廊",
-    contactTitle: "联系我",
+    contactTitle: "联系我：",
     namePlaceholder: "您的姓名",
     emailPlaceholder: "您的邮箱",
     messagePlaceholder: "您的留言",
     sendButton: "发送",
-    copyright: "© {year} <a href='https://yourportfolio.com' target='_blank'>Varga Andras</a> | <a href='https://www.linkedin.com/in/yourlinkedinprofile' target='_blank'><i class='bi bi-linkedin'></i></a><br>Designed & Developed with ❤️ by Varga Andras"
+    copyright: "© {year} <a href='https://andrasvarga.dev/' target='_blank' data-tooltip='andrasvarga.dev'>AV Dev</a> | <a href='https://www.linkedin.com/in/andrasv89/' target='_blank' data-tooltip='LinkedIn'><i class='bi bi-linkedin'></i></a> | <a href='https://github.com/andris811' target='_blank' data-tooltip='GitHub'><i class='bi bi-github'></i></a><br>Designed & Developed with ❤️ by Varga Andras",
+    aboutTitle: "📸 关于我",
+    aboutText: "你好！我现在居住在上海，热爱拍摄旅行和自然风光。我使用富士 X-T30 相机和各种定焦及变焦镜头，还有 Ricoh GR3x 相机。无论是城市街景还是偏远的自然风光，我总是在镜头后追逐光影与故事。",
+    "find-me": "在这里找到我:",
+    redNoteTooltip: "小红书",
+    filters: {
+      nature: "自然景观",
+      landscape: "人文景观",
+      street: "城市风貌",
+      portrait: "人像",
+      film: "胶片",
+      other: "其他"
+    },
+    theme: {
+      dark: "深色模式",
+      light: "浅色模式"
+    }
   }
 };
 
