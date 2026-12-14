@@ -138,7 +138,7 @@ async function changeLanguage(lang) {
     // 2. Update theme toggle label based on current mode
     const themeLabel = document.querySelector('.theme-label');
     if (themeLabel) {
-      const darkMode = document.body.classList.contains('dark-mode');
+      const darkMode = document.documentElement.classList.contains('dark-mode');
       themeLabel.textContent = darkMode 
         ? langData.theme?.light || 'Light Mode' 
         : langData.theme?.dark || 'Dark Mode';

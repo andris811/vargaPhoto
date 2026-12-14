@@ -5,11 +5,11 @@
       <span class="logo-text" data-translate="navTitle">Varga Andras Photography</span>
     </a>
   </div>
-  <div class="hamburger" id="hamburger">
+  <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
     <span></span>
     <span></span>
     <span></span>
-  </div>
+  </button>
   <div id="overlay"></div>
   <ul class="nav-links" id="nav-links">
     <li>
@@ -31,7 +31,7 @@
     <div class="theme-toggle">
       <span class="theme-label" data-translate="theme.dark" aria-label="Switch Theme">Dark Mode</span>
       <label class="switch">
-        <input type="checkbox" id="theme-toggle" />
+        <input type="checkbox" id="theme-toggle" aria-label="Toggle dark mode" />
         <span class="slider round"></span>
       </label>
     </div>

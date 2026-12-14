@@ -35,7 +35,10 @@ function initGallery() {
     gallery.appendChild(galleryItem);
   });
 
-  document.querySelectorAll(".filter-btn").forEach((btn) => {
+  const filterButtons = document.querySelectorAll(".filter-btn");
+
+  filterButtons.forEach((btn) => {
+    btn.setAttribute("aria-pressed", btn.classList.contains("active") ? "true" : "false");
     btn.addEventListener("click", () => {
       const filter = btn.dataset.filter;
 
@@ -44,8 +47,12 @@ function initGallery() {
       gallery.classList.add("hidden");
 
       setTimeout(() => {
-        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        filterButtons.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-pressed", "false");
+        });
         btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
 
         document.querySelectorAll(".gallery-item").forEach((item) => {
           item.style.display = item.dataset.category === filter ? "block" : "none";
@@ -65,17 +72,36 @@ function initGallery() {
     });
   }
 
-  document.querySelector(".filter-btn")?.classList.add("active");
-}
-
-document.addEventListener("contextmenu", function (e) {
-  if (e.target.closest("#gallery") || e.target.classList.contains("lb-image")) {
-    e.preventDefault();
+  const firstButton = filterButtons[0];
+  if (firstButton) {
+    firstButton.classList.add("active");
+    firstButton.setAttribute("aria-pressed", "true");
   }
-});
+}
 
 document.addEventListener("DOMContentLoaded", () => {
   initGallery();
+
+  const galleryEl = document.getElementById("gallery");
+  let currentAlt = "";
+  if (galleryEl) {
+    galleryEl.addEventListener("click", (event) => {
+      const link = event.target.closest("a[data-lightbox]");
+      if (!link) return;
+      const img = link.querySelector("img");
+      currentAlt = (img && img.alt) || link.dataset.title || "";
+    });
+  }
+
+  const lightboxEl = document.getElementById("lightbox");
+  if (lightboxEl) {
+    new MutationObserver(() => {
+      const img = lightboxEl.querySelector(".lb-image");
+      if (img && currentAlt && img.getAttribute("alt") !== currentAlt) {
+        img.setAttribute("alt", currentAlt);
+      }
+    }).observe(lightboxEl, { childList: true, subtree: true });
+  }
 
   if (window.lightbox) {
     const originalEnd = lightbox.end;

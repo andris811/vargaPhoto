@@ -1,5 +1,5 @@
 function applyTheme(darkMode) {
-  document.body.classList.toggle("dark-mode", darkMode);
+  document.documentElement.classList.toggle("dark-mode", darkMode);
   const toggle = document.getElementById("theme-toggle");
   if (toggle) toggle.checked = darkMode;
   const mobileToggle = document.querySelector(".mobile-theme-toggle");

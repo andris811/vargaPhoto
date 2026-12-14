@@ -3,6 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var dark = stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (dark) document.documentElement.classList.add("dark-mode");
+          var savedLang = localStorage.getItem("preferredLanguage");
+          var browserLang = (navigator.language || "en").slice(0, 2);
+          var lang = savedLang || (["en", "hu", "zh"].indexOf(browserLang) !== -1 ? browserLang : "en");
+          document.documentElement.lang = lang;
+        } catch (e) {}
+      })();
+    </script>
     <meta
       name="description"
       content="Contact photographer Andras Varga and follow his work on Instagram, Flickr, 500px and redNote."
@@ -83,7 +96,7 @@
         <div class="contact-left">
           <section class="about-me">
             <h2 data-translate="aboutTitle">📸 About Me</h2>
-            <p data-translate="aboutText"></p>
+            <p data-translate="aboutText">Hello! I'm based in Shanghai and passionate about capturing travel and nature scenes. I shoot with a Fujifilm X-T30 and a variety of prime and zoom lenses, as well as a Ricoh GR3x. Whether it’s city vibes or remote landscapes, I’m always chasing light and storytelling moments through the lens.</p>
           </section>
           <section class="social-media">
             <h3 data-translate="find-me" class="social-title">Find me here:</h3>
@@ -148,21 +161,34 @@
               </h1>
             </header>
             <form action="https://formspree.io/f/mrbpobdy" method="POST">
+              <input type="hidden" name="_subject" value="New message from vargaphotography.art" />
+              <div class="hp-field" aria-hidden="true">
+                <label for="contact-gotcha">Leave this field empty</label>
+                <input id="contact-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+              </div>
+              <label for="contact-name" class="visually-hidden">Your Name</label>
               <input
+                id="contact-name"
                 type="text"
                 name="name"
                 placeholder="Your Name"
                 data-translate="namePlaceholder"
+                autocomplete="name"
                 required
               />
+              <label for="contact-email" class="visually-hidden">Your Email</label>
               <input
+                id="contact-email"
                 type="email"
                 name="email"
                 placeholder="Your Email"
                 data-translate="emailPlaceholder"
+                autocomplete="email"
                 required
               />
+              <label for="contact-message" class="visually-hidden">Your Message</label>
               <textarea
+                id="contact-message"
                 name="message"
                 rows="5"
                 placeholder="Your Message"
@@ -170,14 +196,15 @@
                 required
               ></textarea>
               <button type="submit" data-translate="sendButton">Send</button>
+              <p class="form-status" role="status" aria-live="polite"></p>
             </form>
           </section>
         </div>
       </main>
       <div id="footer-placeholder"></div>
     </div>
-    <button id="back-to-top" title="Go to top">
-      <i class="bi bi-chevron-up"></i>
+    <button id="back-to-top" type="button" title="Go to top" aria-label="Back to top">
+      <i class="bi bi-chevron-up" aria-hidden="true"></i>
     </button>
     <script src="js/navbar.js"></script>
     <script src="js/language.js"></script>

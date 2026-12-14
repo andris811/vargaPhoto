@@ -3,6 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var dark = stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (dark) document.documentElement.classList.add("dark-mode");
+          var savedLang = localStorage.getItem("preferredLanguage");
+          var browserLang = (navigator.language || "en").slice(0, 2);
+          var lang = savedLang || (["en", "hu", "zh"].indexOf(browserLang) !== -1 ? browserLang : "en");
+          document.documentElement.lang = lang;
+        } catch (e) {}
+      })();
+    </script>
     <meta
       name="description"
       content="Browse the photography gallery of Andras Varga: nature, landscape, street, portrait, film and more, captured around the world."
@@ -83,23 +96,26 @@
       <div id="navbar-container"></div>
       <div class="content-wrapper">
         <main>
-          <div class="gallery-controls">
-            <button class="filter-btn" data-filter="nature" data-translate="filters.nature">Nature</button>
-            <button class="filter-btn" data-filter="landscape" data-translate="filters.landscape">Landscape</button>
-            <button class="filter-btn" data-filter="street" data-translate="filters.street">Street</button>
-            <button class="filter-btn" data-filter="portrait" data-translate="filters.portrait">Portrait</button>
-            <button class="filter-btn" data-filter="film" data-translate="filters.film">Film</button>
-            <button class="filter-btn" data-filter="other" data-translate="filters.other">Other</button>
+          <div class="gallery-controls" role="group" aria-label="Filter photos by category">
+            <button type="button" class="filter-btn" data-filter="nature" data-translate="filters.nature" aria-pressed="false">Nature</button>
+            <button type="button" class="filter-btn" data-filter="landscape" data-translate="filters.landscape" aria-pressed="false">Landscape</button>
+            <button type="button" class="filter-btn" data-filter="street" data-translate="filters.street" aria-pressed="false">Street</button>
+            <button type="button" class="filter-btn" data-filter="portrait" data-translate="filters.portrait" aria-pressed="false">Portrait</button>
+            <button type="button" class="filter-btn" data-filter="film" data-translate="filters.film" aria-pressed="false">Film</button>
+            <button type="button" class="filter-btn" data-filter="other" data-translate="filters.other" aria-pressed="false">Other</button>
           </div>
           <div class="gallery" id="gallery"></div>
+          <noscript>
+            <p>Please enable JavaScript to view the photo gallery.</p>
+          </noscript>
         </main>
       </div>
 
       <div id="footer-placeholder"></div>
     </div>
 
-    <button id="back-to-top" title="Go to top">
-      <i class="bi bi-chevron-up"></i>
+    <button id="back-to-top" type="button" title="Go to top" aria-label="Back to top">
+      <i class="bi bi-chevron-up" aria-hidden="true"></i>
     </button>
     <script src="https://cdn.jsdelivr.net/npm/lightbox2@2/dist/js/lightbox-plus-jquery.min.js"></script>
     <script type="module" src="js/gallery.js"></script>

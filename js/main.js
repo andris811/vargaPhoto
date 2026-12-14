@@ -141,3 +141,48 @@ async function loadFooter() {
       behavior: "smooth"
     });
   });
+// ========== CONTACT FORM ==========
+function setupContactForm() {
+  const form = document.querySelector(".contact-form form");
+  if (!form) return;
+
+  const status = form.querySelector(".form-status");
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (submitButton) submitButton.disabled = true;
+    if (status) {
+      status.textContent = "Sending...";
+      status.classList.remove("success", "error");
+    }
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+
+      if (!response.ok) throw new Error("Request failed");
+
+      form.reset();
+      if (status) {
+        status.textContent = "Thank you! Your message has been sent.";
+        status.classList.remove("error");
+        status.classList.add("success");
+      }
+    } catch (error) {
+      if (status) {
+        status.textContent = "Sorry, something went wrong. Please try again or email me directly.";
+        status.classList.remove("success");
+        status.classList.add("error");
+      }
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", setupContactForm);

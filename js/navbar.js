@@ -36,6 +36,7 @@ function setupMobileMenu() {
     hamburger.classList.toggle("active");
     overlay.classList.toggle("active");
     document.body.classList.toggle("menu-open", isMenuOpen);
+    hamburger.setAttribute("aria-expanded", String(isMenuOpen));
   });
 
   // Close menu when clicking on a nav link
@@ -58,6 +59,7 @@ function closeMenu() {
 
   if (navLinks && navLinks.classList.contains("active")) {
     hamburger?.classList.remove("active");
+    hamburger?.setAttribute("aria-expanded", "false");
     navLinks.classList.remove("active");
     overlay?.classList.remove("active");
     document.body.classList.remove("menu-open");
