@@ -4,6 +4,17 @@ const path = require('path');
 const CATEGORIES = ['nature', 'portrait', 'landscape', 'street', 'film', 'other'];
 const IMAGES_ROOT = path.join(__dirname, '..', 'assets', 'images');
 const OUTPUT_FILE = path.join(__dirname, '..', 'js', 'gallery-data.js');
+const META_FILE = path.join(__dirname, 'photo-meta.json');
+
+let photoMeta = {};
+if (fs.existsSync(META_FILE)) {
+  try {
+    photoMeta = JSON.parse(fs.readFileSync(META_FILE, 'utf8'));
+  } catch (error) {
+    console.error('❌ Invalid photo-meta.json:', error.message);
+    process.exit(1);
+  }
+}
 
 console.log('⏳ Generating gallery data...');
 
@@ -19,16 +30,23 @@ CATEGORIES.forEach((category) => {
       .filter((file) => /\.webp$/i.test(file))
       .forEach((file) => {
         const base = file.replace(/\.[^/.]+$/, '');
-        const title = base
+        const humanized = base
           .replace(/[-_]/g, ' ')
           .replace(/\b\w/g, (c) => c.toUpperCase());
+
+        const meta = photoMeta[`${category}/${base}`] || {};
+        const title = meta.title || humanized;
+        const alt = meta.alt || `${title} — ${category} photography by Andras Varga`;
+        const location = meta.location || '';
 
         outputContent += `  {
     src: "assets/images/${category}/web/${base}.webp",
     thumb: "assets/images/${category}/thumbs/${base}.webp",
     thumbSrcset: "assets/images/${category}/thumbs/${base}-400.webp 400w, assets/images/${category}/thumbs/${base}.webp 800w",
     category: "${category}",
-    title: "${title}"
+    title: ${JSON.stringify(title)},
+    alt: ${JSON.stringify(alt)},
+    location: ${JSON.stringify(location)}
   },\n`;
       });
   }

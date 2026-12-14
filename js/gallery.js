@@ -18,12 +18,14 @@ function initGallery() {
     galleryItem.className = `gallery-item ${item.category}`;
     galleryItem.dataset.category = item.category;
 
+    const caption = item.location ? `${item.title} — ${item.location}` : item.title;
+
     galleryItem.innerHTML = `
-      <a href="${item.src}" data-lightbox="gallery-${item.category}" data-title="${item.title}" data-category="${item.category}">
+      <a href="${item.src}" data-lightbox="gallery-${item.category}" data-title="${caption}" data-category="${item.category}">
         <img src="${item.thumb}"
              srcset="${item.thumbSrcset}"
              sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
-             alt="${item.title}"
+             alt="${item.alt}"
              loading="lazy"
              decoding="async">
         <div class="overlay"><span>${item.title}</span></div>
