@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
-const CATEGORIES = ['nature', 'portrait', 'landscape', 'street', 'film', 'other'];
+const CATEGORIES = ['nature', 'landscape', 'street', 'portrait', 'film', 'architecture', 'other'];
 const IMAGES_ROOT = path.join(__dirname, '..', 'assets', 'images');
 const IMAGE_RE = /\.(jpg|jpeg|png|webp)$/i;
 

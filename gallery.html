@@ -96,13 +96,46 @@
       <div id="navbar-container"></div>
       <div class="content-wrapper">
         <main>
-          <div class="gallery-controls" role="group" aria-label="Filter photos by category">
-            <button type="button" class="filter-btn" data-filter="nature" data-translate="filters.nature" aria-pressed="false">Nature</button>
-            <button type="button" class="filter-btn" data-filter="landscape" data-translate="filters.landscape" aria-pressed="false">Landscape</button>
-            <button type="button" class="filter-btn" data-filter="street" data-translate="filters.street" aria-pressed="false">Street</button>
-            <button type="button" class="filter-btn" data-filter="portrait" data-translate="filters.portrait" aria-pressed="false">Portrait</button>
-            <button type="button" class="filter-btn" data-filter="film" data-translate="filters.film" aria-pressed="false">Film</button>
-            <button type="button" class="filter-btn" data-filter="other" data-translate="filters.other" aria-pressed="false">Other</button>
+          <div class="gallery-controls">
+            <div class="gallery-filter" id="gallery-filter">
+              <span id="gallery-filter-label" class="visually-hidden" data-translate="filters.label">Filter by category</span>
+              <button
+                type="button"
+                class="gallery-filter-trigger"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-labelledby="gallery-filter-label"
+              >
+                <span class="gallery-filter-value" data-translate="filters.all">All photos</span>
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+              </button>
+              <ul
+                class="gallery-filter-menu"
+                role="listbox"
+                aria-labelledby="gallery-filter-label"
+                tabindex="-1"
+                hidden
+              >
+                <li class="gallery-filter-option" role="option" data-value="all" data-translate="filters.all" aria-selected="true">All photos</li>
+                <li class="gallery-filter-option" role="option" data-value="nature" data-translate="filters.nature" aria-selected="false">Nature</li>
+                <li class="gallery-filter-option" role="option" data-value="landscape" data-translate="filters.landscape" aria-selected="false">Landscape</li>
+                <li class="gallery-filter-option" role="option" data-value="street" data-translate="filters.street" aria-selected="false">Street</li>
+                <li class="gallery-filter-option" role="option" data-value="portrait" data-translate="filters.portrait" aria-selected="false">Portrait</li>
+                <li class="gallery-filter-option" role="option" data-value="film" data-translate="filters.film" aria-selected="false">Film</li>
+                <li class="gallery-filter-option" role="option" data-value="architecture" data-translate="filters.architecture" aria-selected="false">Architecture</li>
+                <li class="gallery-filter-option" role="option" data-value="other" data-translate="filters.other" aria-selected="false">Other</li>
+              </ul>
+            </div>
+            <div class="view-toggle" role="group" aria-label="Gallery layout">
+              <button type="button" class="view-btn active" data-view="list" aria-pressed="true">
+                <i class="bi bi-list" aria-hidden="true"></i>
+                <span data-translate="filters.list">List</span>
+              </button>
+              <button type="button" class="view-btn" data-view="grid" aria-pressed="false">
+                <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+                <span data-translate="filters.grid">Grid</span>
+              </button>
+            </div>
           </div>
           <div class="gallery" id="gallery"></div>
           <noscript>

@@ -299,30 +299,123 @@ html.dark-mode .gallery-controls::before {
   background: var(--color-dark-bg);
 }
 
-.filter-btn {
-  padding: 6px 14px;
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid transparent;
-  cursor: pointer;
+.gallery-filter {
+  position: relative;
+  display: inline-block;
+}
+
+.gallery-filter-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 165px;
+  padding: 8px 16px;
+  background-color: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+  color: var(--color-text);
   font-family: var(--font-body);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-  transition: all var(--transition-fast);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.gallery-filter-trigger:hover,
+.gallery-filter-trigger.open {
+  border-color: var(--color-text);
+}
+
+.gallery-filter-trigger i {
+  font-size: 0.85rem;
+  transition: transform var(--transition-fast);
+}
+
+.gallery-filter-trigger.open i {
+  transform: rotate(180deg);
+}
+
+.gallery-filter-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 1200;
+  min-width: 100%;
+  width: max-content;
+  max-width: 85vw;
+  max-height: 60vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--color-bg);
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+
+.gallery-filter-menu[hidden] {
+  display: none;
+}
+
+.gallery-filter-option {
+  padding: 10px 14px;
+  border-radius: 9px;
   color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   white-space: nowrap;
-  flex-shrink: 0;
-  min-width: fit-content;
+  cursor: pointer;
 }
 
-.filter-btn:hover {
+.gallery-filter-option:hover,
+.gallery-filter-option.active {
+  background: rgba(0, 0, 0, 0.05);
   color: var(--color-text);
 }
 
-.filter-btn.active {
+.gallery-filter-option[aria-selected="true"] {
   color: var(--color-text);
-  border-bottom-color: var(--color-text);
+  font-weight: 600;
+}
+
+.view-toggle {
+  display: none;
+  gap: 6px;
+}
+
+.view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.view-btn:hover {
+  color: var(--color-text);
+}
+
+.view-btn.active {
+  color: var(--color-text);
+  border-color: var(--color-text);
+}
+
+.view-btn i {
+  font-size: 0.95rem;
 }
 
 .gallery {
@@ -340,13 +433,9 @@ html.dark-mode .gallery-controls::before {
 }
 
 .gallery-item {
-  display: none;
+  display: block;
   position: relative;
   overflow: hidden;
-}
-
-.gallery-item.nature {
-  display: block;
 }
 
 .gallery-item img {
@@ -962,14 +1051,46 @@ html.dark-mode .intro p {
   color: var(--color-dark-muted);
 }
 
-html.dark-mode .filter-btn {
+html.dark-mode .gallery-filter-trigger {
+  color: var(--color-dark-text);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+html.dark-mode .gallery-filter-trigger:hover,
+html.dark-mode .gallery-filter-trigger.open,
+html.dark-mode .view-btn:hover,
+html.dark-mode .view-btn.active {
+  border-color: var(--color-dark-text);
+}
+
+html.dark-mode .gallery-filter-menu {
+  background: #1a1a1a;
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+html.dark-mode .gallery-filter-option {
   color: var(--color-dark-muted);
 }
 
-html.dark-mode .filter-btn:hover,
-html.dark-mode .filter-btn.active {
+html.dark-mode .gallery-filter-option:hover,
+html.dark-mode .gallery-filter-option.active {
+  background: rgba(255, 255, 255, 0.08);
   color: var(--color-dark-text);
-  border-bottom-color: var(--color-dark-text);
+}
+
+html.dark-mode .gallery-filter-option[aria-selected="true"] {
+  color: var(--color-dark-text);
+}
+
+html.dark-mode .view-btn {
+  color: var(--color-dark-muted);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+html.dark-mode .view-btn:hover,
+html.dark-mode .view-btn.active {
+  color: var(--color-dark-text);
 }
 
 html.dark-mode input,
@@ -1156,19 +1277,63 @@ html.dark-mode .lb-container {
     gap: 6px;
   }
 
-  .filter-btn {
-    padding: 6px 12px;
-    font-size: 0.8rem;
+  .gallery-filter-trigger {
+    padding: 11px 18px;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    min-width: 180px;
+  }
+
+  .gallery-filter-menu {
+    max-width: calc(100vw - 2rem);
+  }
+
+  .gallery-filter-option {
+    padding: 12px 16px;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+  }
+
+  .view-btn {
+    padding: 11px 16px;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+  }
+
+  .view-toggle {
+    display: inline-flex;
   }
 
   .gallery {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-template-columns: 1fr;
     gap: 10px;
     padding: 10px;
   }
 
-  .gallery-item img {
-    height: 180px;
+  .gallery.view-list .gallery-item img {
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+
+  .gallery.view-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .gallery.view-grid .gallery-item {
+    flex-grow: var(--ar, 1.5);
+    flex-shrink: 1;
+    flex-basis: calc(var(--ar, 1.5) * 110px);
+    min-width: 0;
+  }
+
+  .gallery.view-grid .gallery-item img {
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
   }
 
   #hamburger {

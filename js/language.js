@@ -23,12 +23,17 @@ const translations = {
     "find-me": "Find me here:",
     redNoteTooltip: "redNote",
     filters: {
+      all: "All photos",
       nature: "Nature",
       portrait: "Portrait",
       landscape: "Landscape",
       street: "Street",
       film: "Film",
-      other: "Other"
+      architecture: "Architecture",
+      other: "Other",
+      label: "Filter by category",
+      list: "List",
+      grid: "Grid"
     },
     theme: {
       dark: "Dark Mode",
@@ -58,12 +63,17 @@ const translations = {
     "find-me": "Megtalálhatsz az alábbi platformokon:",
     redNoteTooltip: "redNote",
     filters: {
+      all: "Összes fotó",
       nature: "Természet",
       portrait: "Portré",
       landscape: "Tájkép",
       street: "Street",
       film: "Film",
-      other: "Egyéb"
+      architecture: "Építészet",
+      other: "Egyéb",
+      label: "Szűrés kategória szerint",
+      list: "Lista",
+      grid: "Rács"
     },
     theme: {
       dark: "Sötét mód",
@@ -93,12 +103,17 @@ const translations = {
     "find-me": "在这里找到我:",
     redNoteTooltip: "小红书",
     filters: {
+      all: "全部照片",
       nature: "自然景观",
       landscape: "人文景观",
       street: "城市风貌",
       portrait: "人像",
       film: "胶片",
-      other: "其他"
+      architecture: "建筑",
+      other: "其他",
+      label: "按类别筛选",
+      list: "列表",
+      grid: "网格"
     },
     theme: {
       dark: "深色模式",

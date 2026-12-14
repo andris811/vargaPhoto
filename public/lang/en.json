@@ -21,12 +21,17 @@
   "find-me": "Find me here:",
   "redNoteTooltip": "redNote",
   "filters": {
+    "all": "All photos",
     "nature": "Nature",
     "portrait": "Portrait",
     "landscape": "Landscape",
     "street": "Street",
     "film": "Film",
-    "other": "Other"
+    "architecture": "Architecture",
+    "other": "Other",
+    "label": "Filter by category",
+    "list": "List",
+    "grid": "Grid"
   },
   "theme": {
     "dark": "Dark Mode",

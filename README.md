@@ -11,7 +11,9 @@ Deployed on Vercel (`vercel.json`). The build only regenerates gallery data; opt
 ## ✨ Features
 
 ### 🖼️ Gallery
-- Category filtering: Nature, Portrait, Landscape, Street, Film, Other
+- Category dropdown filter, defaulting to "All photos" (Nature, Landscape, Street, Portrait, Film, Architecture, Other)
+- Architecture option appears automatically once photos are added to `assets/images/architecture/`
+- Mobile list/grid layout toggle; the grid adapts to screen size
 - Full-screen lightbox viewing with keyboard navigation
 - Responsive WebP images with `srcset` (400w/800w thumbs, 1920px full)
 

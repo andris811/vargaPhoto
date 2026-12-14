@@ -21,12 +21,17 @@
   "find-me": "Megtalálhatsz az alábbi platformokon:",
   "redNoteTooltip": "redNote",
   "filters": {
+    "all": "Összes fotó",
     "nature": "Természet",
     "portrait": "Portré",
     "landscape": "Tájkép",
     "street": "Street",
     "film": "Film",
-    "other": "Egyéb"
+    "architecture": "Építészet",
+    "other": "Egyéb",
+    "label": "Szűrés kategória szerint",
+    "list": "Lista",
+    "grid": "Rács"
   },
   "theme": {
     "dark": "Sötét mód",

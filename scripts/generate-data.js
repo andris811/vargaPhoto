@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const CATEGORIES = ['nature', 'portrait', 'landscape', 'street', 'film', 'other'];
+const CATEGORIES = ['nature', 'landscape', 'street', 'portrait', 'film', 'architecture', 'other'];
 const IMAGES_ROOT = path.join(__dirname, '..', 'assets', 'images');
 const OUTPUT_FILE = path.join(__dirname, '..', 'js', 'gallery-data.js');
 const META_FILE = path.join(__dirname, 'photo-meta.json');

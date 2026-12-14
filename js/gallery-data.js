@@ -1,4 +1,4 @@
-// Auto-generated at 2026-12-14T03:14:46.134Z
+// Auto-generated at 2026-12-14T03:44:44.886Z
 const galleryData = [
   {
     src: "assets/images/nature/web/nature_1.webp",
@@ -214,204 +214,6 @@ const galleryData = [
     category: "nature",
     title: "Nature 9",
     alt: "Nature 9 — nature photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_1.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_1.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_1-400.webp 400w, assets/images/portrait/thumbs/portrait_1.webp 800w",
-    category: "portrait",
-    title: "Portrait 1",
-    alt: "Portrait 1 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_10.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_10.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_10-400.webp 400w, assets/images/portrait/thumbs/portrait_10.webp 800w",
-    category: "portrait",
-    title: "Portrait 10",
-    alt: "Portrait 10 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_11.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_11.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_11-400.webp 400w, assets/images/portrait/thumbs/portrait_11.webp 800w",
-    category: "portrait",
-    title: "Portrait 11",
-    alt: "Portrait 11 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_12.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_12.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_12-400.webp 400w, assets/images/portrait/thumbs/portrait_12.webp 800w",
-    category: "portrait",
-    title: "Portrait 12",
-    alt: "Portrait 12 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_13.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_13.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_13-400.webp 400w, assets/images/portrait/thumbs/portrait_13.webp 800w",
-    category: "portrait",
-    title: "Portrait 13",
-    alt: "Portrait 13 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_14.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_14.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_14-400.webp 400w, assets/images/portrait/thumbs/portrait_14.webp 800w",
-    category: "portrait",
-    title: "Portrait 14",
-    alt: "Portrait 14 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_15.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_15.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_15-400.webp 400w, assets/images/portrait/thumbs/portrait_15.webp 800w",
-    category: "portrait",
-    title: "Portrait 15",
-    alt: "Portrait 15 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_16.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_16.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_16-400.webp 400w, assets/images/portrait/thumbs/portrait_16.webp 800w",
-    category: "portrait",
-    title: "Portrait 16",
-    alt: "Portrait 16 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_17.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_17.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_17-400.webp 400w, assets/images/portrait/thumbs/portrait_17.webp 800w",
-    category: "portrait",
-    title: "Portrait 17",
-    alt: "Portrait 17 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_18.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_18.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_18-400.webp 400w, assets/images/portrait/thumbs/portrait_18.webp 800w",
-    category: "portrait",
-    title: "Portrait 18",
-    alt: "Portrait 18 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_19.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_19.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_19-400.webp 400w, assets/images/portrait/thumbs/portrait_19.webp 800w",
-    category: "portrait",
-    title: "Portrait 19",
-    alt: "Portrait 19 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_20.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_20.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_20-400.webp 400w, assets/images/portrait/thumbs/portrait_20.webp 800w",
-    category: "portrait",
-    title: "Portrait 20",
-    alt: "Portrait 20 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_21.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_21.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_21-400.webp 400w, assets/images/portrait/thumbs/portrait_21.webp 800w",
-    category: "portrait",
-    title: "Portrait 21",
-    alt: "Portrait 21 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_22.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_22.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_22-400.webp 400w, assets/images/portrait/thumbs/portrait_22.webp 800w",
-    category: "portrait",
-    title: "Portrait 22",
-    alt: "Portrait 22 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_23.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_23.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_23-400.webp 400w, assets/images/portrait/thumbs/portrait_23.webp 800w",
-    category: "portrait",
-    title: "Portrait 23",
-    alt: "Portrait 23 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_3.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_3.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_3-400.webp 400w, assets/images/portrait/thumbs/portrait_3.webp 800w",
-    category: "portrait",
-    title: "Portrait 3",
-    alt: "Portrait 3 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_4.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_4.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_4-400.webp 400w, assets/images/portrait/thumbs/portrait_4.webp 800w",
-    category: "portrait",
-    title: "Portrait 4",
-    alt: "Portrait 4 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_5.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_5.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_5-400.webp 400w, assets/images/portrait/thumbs/portrait_5.webp 800w",
-    category: "portrait",
-    title: "Portrait 5",
-    alt: "Portrait 5 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_6.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_6.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_6-400.webp 400w, assets/images/portrait/thumbs/portrait_6.webp 800w",
-    category: "portrait",
-    title: "Portrait 6",
-    alt: "Portrait 6 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_7.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_7.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_7-400.webp 400w, assets/images/portrait/thumbs/portrait_7.webp 800w",
-    category: "portrait",
-    title: "Portrait 7",
-    alt: "Portrait 7 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_8.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_8.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_8-400.webp 400w, assets/images/portrait/thumbs/portrait_8.webp 800w",
-    category: "portrait",
-    title: "Portrait 8",
-    alt: "Portrait 8 — portrait photography by Andras Varga",
-    location: ""
-  },
-  {
-    src: "assets/images/portrait/web/portrait_9.webp",
-    thumb: "assets/images/portrait/thumbs/portrait_9.webp",
-    thumbSrcset: "assets/images/portrait/thumbs/portrait_9-400.webp 400w, assets/images/portrait/thumbs/portrait_9.webp 800w",
-    category: "portrait",
-    title: "Portrait 9",
-    alt: "Portrait 9 — portrait photography by Andras Varga",
     location: ""
   },
   {
@@ -1906,6 +1708,204 @@ const galleryData = [
     category: "street",
     title: "Street 99",
     alt: "Street 99 — street photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_1.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_1.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_1-400.webp 400w, assets/images/portrait/thumbs/portrait_1.webp 800w",
+    category: "portrait",
+    title: "Portrait 1",
+    alt: "Portrait 1 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_10.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_10.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_10-400.webp 400w, assets/images/portrait/thumbs/portrait_10.webp 800w",
+    category: "portrait",
+    title: "Portrait 10",
+    alt: "Portrait 10 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_11.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_11.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_11-400.webp 400w, assets/images/portrait/thumbs/portrait_11.webp 800w",
+    category: "portrait",
+    title: "Portrait 11",
+    alt: "Portrait 11 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_12.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_12.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_12-400.webp 400w, assets/images/portrait/thumbs/portrait_12.webp 800w",
+    category: "portrait",
+    title: "Portrait 12",
+    alt: "Portrait 12 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_13.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_13.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_13-400.webp 400w, assets/images/portrait/thumbs/portrait_13.webp 800w",
+    category: "portrait",
+    title: "Portrait 13",
+    alt: "Portrait 13 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_14.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_14.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_14-400.webp 400w, assets/images/portrait/thumbs/portrait_14.webp 800w",
+    category: "portrait",
+    title: "Portrait 14",
+    alt: "Portrait 14 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_15.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_15.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_15-400.webp 400w, assets/images/portrait/thumbs/portrait_15.webp 800w",
+    category: "portrait",
+    title: "Portrait 15",
+    alt: "Portrait 15 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_16.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_16.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_16-400.webp 400w, assets/images/portrait/thumbs/portrait_16.webp 800w",
+    category: "portrait",
+    title: "Portrait 16",
+    alt: "Portrait 16 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_17.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_17.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_17-400.webp 400w, assets/images/portrait/thumbs/portrait_17.webp 800w",
+    category: "portrait",
+    title: "Portrait 17",
+    alt: "Portrait 17 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_18.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_18.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_18-400.webp 400w, assets/images/portrait/thumbs/portrait_18.webp 800w",
+    category: "portrait",
+    title: "Portrait 18",
+    alt: "Portrait 18 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_19.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_19.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_19-400.webp 400w, assets/images/portrait/thumbs/portrait_19.webp 800w",
+    category: "portrait",
+    title: "Portrait 19",
+    alt: "Portrait 19 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_20.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_20.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_20-400.webp 400w, assets/images/portrait/thumbs/portrait_20.webp 800w",
+    category: "portrait",
+    title: "Portrait 20",
+    alt: "Portrait 20 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_21.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_21.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_21-400.webp 400w, assets/images/portrait/thumbs/portrait_21.webp 800w",
+    category: "portrait",
+    title: "Portrait 21",
+    alt: "Portrait 21 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_22.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_22.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_22-400.webp 400w, assets/images/portrait/thumbs/portrait_22.webp 800w",
+    category: "portrait",
+    title: "Portrait 22",
+    alt: "Portrait 22 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_23.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_23.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_23-400.webp 400w, assets/images/portrait/thumbs/portrait_23.webp 800w",
+    category: "portrait",
+    title: "Portrait 23",
+    alt: "Portrait 23 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_3.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_3.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_3-400.webp 400w, assets/images/portrait/thumbs/portrait_3.webp 800w",
+    category: "portrait",
+    title: "Portrait 3",
+    alt: "Portrait 3 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_4.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_4.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_4-400.webp 400w, assets/images/portrait/thumbs/portrait_4.webp 800w",
+    category: "portrait",
+    title: "Portrait 4",
+    alt: "Portrait 4 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_5.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_5.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_5-400.webp 400w, assets/images/portrait/thumbs/portrait_5.webp 800w",
+    category: "portrait",
+    title: "Portrait 5",
+    alt: "Portrait 5 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_6.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_6.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_6-400.webp 400w, assets/images/portrait/thumbs/portrait_6.webp 800w",
+    category: "portrait",
+    title: "Portrait 6",
+    alt: "Portrait 6 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_7.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_7.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_7-400.webp 400w, assets/images/portrait/thumbs/portrait_7.webp 800w",
+    category: "portrait",
+    title: "Portrait 7",
+    alt: "Portrait 7 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_8.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_8.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_8-400.webp 400w, assets/images/portrait/thumbs/portrait_8.webp 800w",
+    category: "portrait",
+    title: "Portrait 8",
+    alt: "Portrait 8 — portrait photography by Andras Varga",
+    location: ""
+  },
+  {
+    src: "assets/images/portrait/web/portrait_9.webp",
+    thumb: "assets/images/portrait/thumbs/portrait_9.webp",
+    thumbSrcset: "assets/images/portrait/thumbs/portrait_9-400.webp 400w, assets/images/portrait/thumbs/portrait_9.webp 800w",
+    category: "portrait",
+    title: "Portrait 9",
+    alt: "Portrait 9 — portrait photography by Andras Varga",
     location: ""
   },
   {
